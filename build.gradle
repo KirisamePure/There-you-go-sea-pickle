@@ -41,6 +41,7 @@ dependencies {
 
 	modImplementation "maven.modrinth:cloth-config:${project.cloth_config_version}+fabric"
 	modImplementation "maven.modrinth:modmenu:${project.modmenu_version}"
+	modCompileOnly "maven.modrinth:iris:${project.iris_version}"
 
 	// Dev runtime only. The Modrinth maven has no transitive dependencies, so the library
 	// that Cloth Config bundles has to be added by hand.

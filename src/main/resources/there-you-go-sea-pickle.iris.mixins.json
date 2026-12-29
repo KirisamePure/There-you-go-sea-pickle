@@ -1,0 +1,13 @@
+{
+  "required": false,
+  "package": "io.github.kirisamepure.seapickle.mixin.iris",
+  "plugin": "io.github.kirisamepure.seapickle.mixin.iris.IrisMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "BlockMaterialMappingMixin",
+    "IdMapMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

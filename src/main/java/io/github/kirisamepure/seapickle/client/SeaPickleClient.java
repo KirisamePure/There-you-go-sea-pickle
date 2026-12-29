@@ -2,7 +2,9 @@ package io.github.kirisamepure.seapickle.client;
 
 import io.github.kirisamepure.seapickle.SeaPickleMod;
 import io.github.kirisamepure.seapickle.SeaPickleRelighter;
+import io.github.kirisamepure.seapickle.iris.IrisCompat;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.server.IntegratedServer;
@@ -18,7 +20,13 @@ public class SeaPickleClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		SeaPickleMod.setGlowChangedCallback(() -> {
 			Minecraft minecraft = Minecraft.getInstance();
-			minecraft.execute(() -> relightEverything(minecraft));
+			minecraft.execute(() -> {
+				relightEverything(minecraft);
+
+				if (FabricLoader.getInstance().isModLoaded("iris")) {
+					IrisCompat.reloadShaders();
+				}
+			});
 		});
 	}
 

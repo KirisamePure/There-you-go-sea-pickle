@@ -15,7 +15,10 @@
     "client": ["io.github.kirisamepure.seapickle.client.SeaPickleClient"],
     "modmenu": ["io.github.kirisamepure.seapickle.client.ModMenuIntegration"]
   },
-  "mixins": ["there-you-go-sea-pickle.mixins.json"],
+  "mixins": [
+    "there-you-go-sea-pickle.mixins.json",
+    "there-you-go-sea-pickle.iris.mixins.json"
+  ],
   "depends": {
     "fabricloader": ">=0.17.0",
     "minecraft": "${minecraft_version}",
