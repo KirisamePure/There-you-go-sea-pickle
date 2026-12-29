@@ -1,0 +1,71 @@
+plugins {
+	id 'fabric-loom' version "${loom_version}"
+}
+
+version = "${project.mod_version}+${project.minecraft_version}"
+group = project.maven_group
+
+base {
+	archivesName = 'there-you-go-sea-pickle'
+}
+
+repositories {
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = 'Modrinth'
+				url = 'https://api.modrinth.com/maven'
+			}
+		}
+		filter {
+			includeGroup 'maven.modrinth'
+		}
+	}
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = 'Shedaniel'
+				url = 'https://maven.shedaniel.me/'
+			}
+		}
+		filter {
+			includeGroup 'me.shedaniel.cloth'
+		}
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	mappings loom.officialMojangMappings()
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+
+	modImplementation "maven.modrinth:cloth-config:${project.cloth_config_version}+fabric"
+	modImplementation "maven.modrinth:modmenu:${project.modmenu_version}"
+
+	// Dev runtime only. The Modrinth maven has no transitive dependencies, so the library
+	// that Cloth Config bundles has to be added by hand.
+	runtimeOnly 'me.shedaniel.cloth:basic-math:0.6.1'
+	modRuntimeOnly "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+processResources {
+	def props = [version: project.version, minecraft_version: project.minecraft_version]
+	inputs.properties props
+	filesMatching('fabric.mod.json') {
+		expand props
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 21
+	it.options.encoding = 'UTF-8'
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_21
+	targetCompatibility = JavaVersion.VERSION_21
+}
+
+jar {
+	from('LICENSE')
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "there-you-go-sea-pickle",
+  "version": "${version}",
+  "name": "There You Go, Sea Pickle",
+  "description": "Stops sea pickles from glowing, with a config toggle.\n取消海泡菜的发光，可在配置中开关。",
+  "authors": ["KirisamePure"],
+  "contact": {
+    "sources": "https://github.com/KirisamePure/There-you-go-sea-pickle"
+  },
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["io.github.kirisamepure.seapickle.SeaPickleMod"],
+    "client": ["io.github.kirisamepure.seapickle.client.SeaPickleClient"],
+    "modmenu": ["io.github.kirisamepure.seapickle.client.ModMenuIntegration"]
+  },
+  "mixins": ["there-you-go-sea-pickle.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.17.0",
+    "minecraft": "${minecraft_version}",
+    "java": ">=21",
+    "cloth-config": ">=20.0.0"
+  },
+  "suggests": {
+    "modmenu": ">=16.0.0"
+  }
+}

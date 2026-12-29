@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "io.github.kirisamepure.seapickle.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BlockStateBaseMixin",
+    "ChunkMapAccessor",
+    "LevelChunkMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

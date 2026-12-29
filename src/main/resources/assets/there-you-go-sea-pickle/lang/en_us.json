@@ -1,0 +1,5 @@
+{
+  "text.autoconfig.there-you-go-sea-pickle.title": "Sea Pickle Settings",
+  "text.autoconfig.there-you-go-sea-pickle.option.seaPickleGlow": "Sea pickles glow",
+  "text.autoconfig.there-you-go-sea-pickle.option.seaPickleGlow.@Tooltip": "On: vanilla behaviour, submerged sea pickles emit light.\nOff: sea pickles emit no light.\nApplies as soon as you save."
+}

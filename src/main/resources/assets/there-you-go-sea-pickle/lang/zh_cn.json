@@ -1,0 +1,5 @@
+{
+  "text.autoconfig.there-you-go-sea-pickle.title": "海泡菜发光设置",
+  "text.autoconfig.there-you-go-sea-pickle.option.seaPickleGlow": "海泡菜发光",
+  "text.autoconfig.there-you-go-sea-pickle.option.seaPickleGlow.@Tooltip": "开启：与原版一致，水下的海泡菜会发光。\n关闭：海泡菜不再发光。\n保存后立即生效。"
+}
